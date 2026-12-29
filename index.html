@@ -163,16 +163,20 @@ body.on-home .back{display:none}
 .daycount:active{filter:brightness(1.2)}
 .more-orn{max-width:300px;margin:6px auto 0}
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:14px 16px;border-radius:12px;text-decoration:none;
+.tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:14px 13px;border-radius:12px;text-decoration:none;
   background:linear-gradient(160deg,var(--tk-1),var(--tk-2));color:var(--gold);box-shadow:0 6px 12px rgba(0,0,0,.35)}
 .tile::after{content:"";position:absolute;inset:5px;border:1px solid var(--gold-soft);border-radius:8px;pointer-events:none}
 .tile .k{font:600 9px var(--f-classic);letter-spacing:.26em}
-.tile .t{font:800 15px/1.4 var(--f-serif);color:var(--gold-light);letter-spacing:.02em}
+.tile .t{font:800 clamp(12px,3.6vw,15px)/1.4 var(--f-serif);color:var(--gold-light);letter-spacing:0;white-space:nowrap}
+.tile .cnt{font:600 13px var(--f-classic);letter-spacing:.06em;color:var(--gold-light);font-variant-numeric:tabular-nums}
+.tile .cnt small{font-size:9px;letter-spacing:.2em;color:var(--gold)}
+.tiles li{display:grid}
+.tiles li:last-child:nth-child(odd){grid-column:1/-1}
 .tile:active{filter:brightness(1.15)}
 .tile:focus-visible{outline:none}
 .tile:focus-visible::after{border-color:var(--gold-light);border-width:2px}
 
-/* ===== 到着した日の流れ ===== */
+/* ===== 番号つきの手順（仕事探しの手順で使用） ===== */
 .step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;flex-direction:initial}
 .step .n{width:34px;height:34px;border-radius:50%;background:var(--tk-1);color:var(--gold-light);display:grid;place-items:center;font:600 18px/1 var(--f-classic)}
 .step > div{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -244,6 +248,30 @@ body.on-home .back{display:none}
 .wrow.done .wt{text-decoration:line-through;color:var(--muted)}
 .wrow .del{width:36px;height:36px;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;border-radius:8px}
 .wrow .del:focus-visible,.wrow input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+
+/* ===== ブライトンの求人 ===== */
+.jpanel{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.jhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--group-head)}
+.jhead h3{margin:0;font:800 18px/1.4 var(--f-serif);color:var(--tk-1)}
+.jhead span{flex:none;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:var(--navy)}
+.jhead.ja span{background:var(--tk-1)}
+.jhead.map span{background:var(--amber)}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:60px;padding:10px 18px;color:var(--ink);text-decoration:none;align-content:center}
+.jrow+.jrow{border-top:1px solid var(--line)}
+.jrow b{font-size:17px;line-height:1.5}
+.jrow small{grid-column:1;font-size:13px;line-height:1.5;color:var(--muted)}
+.jrow .go{grid-column:2;grid-row:1/span 2;font-size:24px;line-height:1;color:var(--tk-1)}
+.jrow:active{background:var(--group-head)}
+.jrow:focus-visible,.jmore summary:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.jmore details+details{border-top:1px solid var(--line)}
+.jmore summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 18px;font-size:15px;font-weight:700;cursor:pointer;list-style:none}
+.jmore summary::-webkit-details-marker{display:none}
+.jmore summary::after{content:"＋";color:var(--tk-1);font-size:18px}
+.jmore details[open] summary::after{content:"－"}
+.jmore ul{margin:0;padding:0 18px 16px 2.3em;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.tool select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#faf8f4;color:var(--ink);width:100%;min-width:0}
+.tool select:focus-visible{outline:3px solid var(--navy);outline-offset:1px}
+.tool input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;text-align:left}
 
 /* ===== 寂しくなったとき：手紙のような、やわらかい見た目 ===== */
 #v-homesick .card{background:#fffaf1;gap:10px}
@@ -318,21 +346,20 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
     </div>
   </div>
   <ul class="toc">
-    <li><a class="strip" href="#before" style="--i:0"><span class="shine"></span><span class="main"><span class="k">DEPARTURE</span><span class="t">出発前チェックリスト</span></span><span class="side"><b data-count="before">0/0</b><small>READY</small></span></a></li>
-    <li><a class="strip" href="#arrival" style="--i:1"><span class="shine"></span><span class="main"><span class="k">ARRIVAL DAY</span><span class="t">到着した日の流れ</span></span><span class="side"><span class="arr">›</span></span></a></li>
-    <li><a class="strip" href="#after" style="--i:2"><span class="shine"></span><span class="main"><span class="k">SETTLING IN</span><span class="t">着いてからやること</span></span><span class="side"><b data-count="after">0/0</b><small>READY</small></span></a></li>
-    <li><a class="strip" href="#home-hunt" style="--i:3"><span class="shine"></span><span class="main"><span class="k">HOME HUNTING</span><span class="t">家探しの手順</span></span><span class="side"><span class="arr">›</span></span></a></li>
-    <li><a class="strip" href="#job" style="--i:4"><span class="shine"></span><span class="main"><span class="k">JOB HUNTING</span><span class="t">仕事探しの手順</span></span><span class="side"><span class="arr">›</span></span></a></li>
-    <li><a class="strip" href="#help" style="--i:5"><span class="shine"></span><span class="main"><span class="k">HELP DESK</span><span class="t">困ったときは</span></span><span class="side"><span class="arr">›</span></span></a></li>
-    <li><a class="strip" href="#contacts" style="--i:6"><span class="shine"></span><span class="main"><span class="k">EMERGENCY</span><span class="t">緊急連絡先</span></span><span class="side"><span class="arr">›</span></span></a></li>
-    <li><a class="strip" href="#wish" style="--i:7"><span class="shine"></span><span class="main"><span class="k">WISH LIST</span><span class="t">やりたいことリスト</span></span><span class="side"><span class="arr">›</span></span></a></li>
+    <li><a class="strip" href="#job" style="--i:0"><span class="shine"></span><span class="main"><span class="k">JOB HUNTING</span><span class="t">仕事探しの手順</span></span><span class="side"><span class="arr">›</span></span></a></li>
+    <li><a class="strip" href="#jobs" style="--i:1"><span class="shine"></span><span class="main"><span class="k">BRIGHTON JOBS</span><span class="t">ブライトンの求人</span></span><span class="side"><span class="arr">›</span></span></a></li>
+    <li><a class="strip" href="#help" style="--i:2"><span class="shine"></span><span class="main"><span class="k">HELP DESK</span><span class="t">困ったときは</span></span><span class="side"><span class="arr">›</span></span></a></li>
+    <li><a class="strip" href="#wish" style="--i:3"><span class="shine"></span><span class="main"><span class="k">WISH LIST</span><span class="t">やりたいことリスト</span></span><span class="side"><span class="arr">›</span></span></a></li>
   </ul>
   <div class="orn more-orn" aria-hidden="true">✦</div>
   <ul class="tiles">
-    <li><a class="tile" href="#phrases" style="--i:8"><span class="k">SHOW &amp; TELL</span><span class="t">見せる英語カード</span></a></li>
-    <li><a class="tile" href="#tips" style="--i:9"><span class="k">GOOD TO KNOW</span><span class="t">日本とちがうところ</span></a></li>
-    <li><a class="tile" href="#tools" style="--i:10"><span class="k">HANDY TOOLS</span><span class="t">便利ツール</span></a></li>
-    <li><a class="tile" href="#homesick" style="--i:11"><span class="k">TEA TIME</span><span class="t">寂しくなったとき</span></a></li>
+    <li><a class="tile" href="#contacts" style="--i:4"><span class="k">EMERGENCY</span><span class="t">緊急連絡先</span></a></li>
+    <li><a class="tile" href="#phrases" style="--i:5"><span class="k">SHOW &amp; TELL</span><span class="t">見せる英語カード</span></a></li>
+    <li><a class="tile" href="#tips" style="--i:6"><span class="k">GOOD TO KNOW</span><span class="t">日本とちがうところ</span></a></li>
+    <li><a class="tile" href="#tools" style="--i:7"><span class="k">HANDY TOOLS</span><span class="t">便利ツール</span></a></li>
+    <li><a class="tile" href="#after" style="--i:8"><span class="k">SETTLING IN</span><span class="t">着いてからやること</span><span class="cnt"><b data-count="after">0/0</b> <small>READY</small></span></a></li>
+    <li><a class="tile" href="#before" style="--i:9"><span class="k">DEPARTURE</span><span class="t">出発前チェックリスト</span><span class="cnt"><b data-count="before">0/0</b> <small>READY</small></span></a></li>
+    <li><a class="tile" href="#homesick" style="--i:10"><span class="k">TEA TIME</span><span class="t">寂しくなったとき</span></a></li>
   </ul>
   <p class="foot">チェックとメモは、このiPhoneの中に保存されます</p>
 </section>
@@ -409,98 +436,6 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
   </div>
 </section>
 
-<!-- ===== 到着した日の流れ ===== -->
-<section class="view" id="v-arrival" data-view="arrival" hidden>
-  <header class="tk">
-    <span class="shine"></span>
-    <div class="body">
-      <div class="top"><span>ARRIVAL DAY</span><span>STEP BY STEP</span></div>
-      <span class="s">One step at a time</span>
-      <h2>到着した日の流れ</h2>
-      <div class="orn" aria-hidden="true">✦</div>
-      <div class="fields"><div>ROUTE<b>羽田 → 北京 → ヒースロー</b></div><div>手元に用意<b>パスポート・ビザ許可メール・滞在先の住所</b></div></div>
-    </div>
-  </header>
-
-  <div class="content">
-    <div class="card">
-      <h3>北京での乗り継ぎ</h3>
-      <ul>
-        <li><b>羽田のチェックインで確認</b>：「北京からロンドンへの便の搭乗券ももらえるか」「預けた荷物はロンドンまで通しで送られるか」。英語なら「Is my bag checked through to London?」</li>
-        <li><b>北京に着いたら</b>：「国際乗り継ぎ（International Transfer／国际中转）」の案内にそって進む。空港の外には出ない</li>
-        <li><b>手荷物検査がもう一度ある</b>：羽田の免税店で買った液体（お酒・化粧品など）は没収されることがあるので、買わないほうが安心</li>
-        <li><b>モバイルバッテリー</b>：預け荷物には入れず、機内持ち込みにする。中国の空港は検査が厳しめ</li>
-        <li><b>ネット（auの海外サービス）</b>：北京に着いたら、auで聞いたやり方でスマホを切り替える（15日間無料）。日本のauを通るので、LINEなどもふだんどおり使えることが多い。空港のWi-Fiだと、LINE・Google・Instagramは使えないことが多いので注意</li>
-        <li><b>つながらなかったら</b>：あわてなくて大丈夫。このアプリは電波がなくても開ける。家族には「北京ではつながらないかも」と前もって伝えておく</li>
-        <li><b>次の便</b>：乗り継ぎの画面で出発ゲートを確認して、早めに向かう</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>ロンドン到着は夜</h3>
-      <ul>
-        <li>ヒースロー空港には夕方〜夜に着く。11月は16時ごろに暗くなるので、着いたときには外は真っ暗</li>
-        <li>迎えに来てもらえるのか、直通バスで行くのかなど、ホストファミリーの家までの行き方は出発前に決めておく</li>
-        <li>夜に着く便は、そのまま寝られるので時差ぼけには向いている</li>
-      </ul>
-    </div>
-
-    <div class="card step"><span class="n">1</span><div>
-      <h3>飛行機を降りる</h3>
-      <ul>
-        <li>「Arrivals（到着）」の表示にそって、人の流れについて行けば大丈夫</li>
-        <li>イギリスは入国カードが廃止されているので、機内で書く紙はなし</li>
-      </ul>
-    </div></div>
-    <div class="card step"><span class="n">2</span><div>
-      <h3>入国審査（UK Border）</h3>
-      <ul>
-        <li>日本のパスポートは、自動ゲート（eGate）を使えることが多い。パスポートを機械にかざして、カメラを見るだけ</li>
-        <li>係員の窓口になったら、聞かれるのはだいたいこの3つ</li>
-      </ul>
-      <dl class="qa">
-        <dt>What is the purpose of your visit?<small>来た目的は？</small></dt><dd>I'm here on a Youth Mobility Scheme visa.</dd>
-        <dt>How long will you stay?<small>どのくらいいますか？</small></dt><dd>One year.</dd>
-        <dt>Where will you stay?<small>どこに泊まりますか？</small></dt><dd>With a host family.（住所を見せる）</dd>
-      </dl>
-    </div></div>
-    <div class="card step"><span class="n">3</span><div>
-      <h3>荷物を受け取る（Baggage Reclaim）</h3>
-      <ul>
-        <li>画面で自分の便名を探して、そのレーンで待つ</li>
-        <li>出てこなかったら、近くの「Baggage Services」のカウンターへ。搭乗券の荷物タグの控えを見せる</li>
-      </ul>
-    </div></div>
-    <div class="card step"><span class="n">4</span><div>
-      <h3>税関（Customs）</h3>
-      <ul><li>申告するものがなければ、緑の「Nothing to declare」をそのまま通り抜ける</li></ul>
-    </div></div>
-    <div class="card step"><span class="n">5</span><div>
-      <h3>到着ロビーでひと息</h3>
-      <ul>
-        <li>auの海外サービス（または空港の無料Wi-Fi）で、家族とホストファミリーに「着いたよ」と連絡</li>
-        <li>auの無料は15日間なので、イギリスのSIMはそのあいだに用意すればOK（空港でも買えるけど、街のお店のほうが安いことが多い）</li>
-      </ul>
-    </div></div>
-    <div class="card step"><span class="n">6</span><div>
-      <h3>ホストファミリーの家へ</h3>
-      <ul>
-        <li>迎えに来てもらえるのか、自分で行くのかは出発前に確認しておく</li>
-        <li>ヒースロー空港からオックスフォードへは、直通バス「The Airline」（Oxford Bus Company）が乗り換えなしで楽。ガトウィック空港からも出ている。最新の時刻と料金は公式サイトの「The Airline」のところで確認<br><a class="ext" href="https://www.oxfordbus.co.uk/" target="_blank" rel="noopener">www.oxfordbus.co.uk</a></li>
-        <li>電車で行く場合は、ロンドン市内の駅（Paddingtonなど）で乗り換えが必要。荷物が多いと大変</li>
-        <li>タクシーや配車アプリも使えるが、空港から距離があるので高め。住所は「見せる英語カード」で見せられる</li>
-      </ul>
-    </div></div>
-    <div class="card step"><span class="n">7</span><div>
-      <h3>家に着いたら</h3>
-      <ul>
-        <li>あいさつして、お土産を渡す</li>
-        <li>Wi-Fiのパスワードと、家のルール（シャワー・洗濯・食事の時間など）を聞いておく</li>
-        <li>時差ぼけ対策に、初日はできるだけ夜まで起きている</li>
-      </ul>
-    </div></div>
-  </div>
-</section>
-
 <!-- ===== 着いてからやること ===== -->
 <section class="view" id="v-after" data-view="after" hidden>
   <header class="tk has-stub">
@@ -516,7 +451,7 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
   <div class="stub" data-stub="after"><span class="stub-lab">READY</span><div class="bar"><span></span></div><strong class="stub-count">0/0</strong></div>
 
   <div class="content">
-    <p class="sec-note">上から順にやるとスムーズです（SIM → 銀行 → NI番号 …）。ホームステイは1か月なので、家探しも着いた週から始めましょう（目次の「家探しの手順」）。</p>
+    <p class="sec-note">上から順にやるとスムーズです（SIM → 銀行 → NI番号 …）。</p>
     <div class="group">
       <label class="item"><input type="checkbox" id="a1"><span class="txt"><span class="t">SIMカード</span><span class="d">auの無料15日間が終わる前に。空港・街中でgiffgaff・Three・Voxiなどを契約（eSIMでもOK）。</span></span></label>
       <label class="item"><input type="checkbox" id="a2"><span class="txt"><span class="t">銀行口座を作る</span><span class="d">Monzo・Revolutならアプリで早く作れる。給料の受け取りに必要。</span></span></label>
@@ -526,95 +461,6 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
       <label class="item"><input type="checkbox" id="a6"><span class="txt"><span class="t">在留届を出す</span><span class="d">3か月以上いるなら日本大使館への届け出が義務。オンラインの「ORRネット」で出せる。</span></span></label>
     </div>
     <div class="reset"><button type="button" data-reset="after">このページのチェックを外す</button><span></span></div>
-  </div>
-</section>
-
-<!-- ===== 家探しの手順 ===== -->
-<section class="view" id="v-home-hunt" data-view="home-hunt" hidden>
-  <header class="tk">
-    <span class="shine"></span>
-    <div class="body">
-      <div class="top"><span>HOME HUNTING</span><span>MONTH ONE</span></div>
-      <span class="s">Find your Oxford home</span>
-      <h2>家探しの手順</h2>
-      <div class="orn" aria-hidden="true">✦</div>
-      <div class="fields"><div>ホームステイ<b>1か月</b></div><div>探し始め<b>着いた週から</b></div></div>
-    </div>
-  </header>
-
-  <div class="content">
-    <div class="card">
-      <h3>1か月の目安</h3>
-      <ul>
-        <li><b>1〜2週目</b>：サイトで探す・問い合わせる</li>
-        <li><b>2〜3週目</b>：内見（実際に部屋を見に行く）</li>
-        <li><b>3〜4週目</b>：契約・引っ越し</li>
-      </ul>
-      <p class="d">人気の部屋はすぐ埋まるので、着いた週から探し始めると安心です。</p>
-    </div>
-
-    <div class="card step"><span class="n">1</span><div>
-      <h3>予算と住むエリアを決める</h3>
-      <ul>
-        <li>ワーホリでは、シェアハウス（Flatshare）の1部屋を借りる人が多い</li>
-        <li>家賃は場所と部屋で大きく変わるので、まずサイトで相場を見てから予算を決める</li>
-        <li>「Bills included（光熱費・ネット込み）」かどうかで、実際の出費がかなり変わる</li>
-        <li>職場や学校までの交通費も合わせて考える（中心部に近いほど家賃は高い）</li>
-        <li>オックスフォードは大学の街で、イギリスの中でも家賃が高めの地域。大学の新学期（9〜10月）の前後は特に部屋の取り合いになる</li>
-        <li>中心部から少し離れていても、バスで通えるエリアなら候補に入れると選択肢が広がる</li>
-      </ul>
-    </div></div>
-
-    <div class="card step"><span class="n">2</span><div>
-      <h3>サイトで探す</h3>
-      <ul>
-        <li><b>SpareRoom</b>：シェアハウスの部屋探しで一番使われている<br><a class="ext" href="https://www.spareroom.co.uk/" target="_blank" rel="noopener">www.spareroom.co.uk</a></li>
-        <li><b>OpenRent・Rightmove・Zoopla</b>：部屋や家まるごとの物件<br><a class="ext" href="https://www.openrent.co.uk/" target="_blank" rel="noopener">www.openrent.co.uk</a><br><a class="ext" href="https://www.rightmove.co.uk/" target="_blank" rel="noopener">www.rightmove.co.uk</a><br><a class="ext" href="https://www.zoopla.co.uk/" target="_blank" rel="noopener">www.zoopla.co.uk</a></li>
-        <li><b>MixB</b>：日本人向けの掲示板。日本語でやりとりできる（ロンドンの物件が中心）<br><a class="ext" href="https://uk.mixb.net/" target="_blank" rel="noopener">uk.mixb.net</a></li>
-        <li>Facebookの、オックスフォードの部屋探しグループや、イギリスの日本人向けグループ</li>
-      </ul>
-    </div></div>
-
-    <div class="card step"><span class="n">3</span><div>
-      <h3>問い合わせて、内見（Viewing）に行く</h3>
-      <ul>
-        <li>気になる部屋は、すぐにメッセージを送る</li>
-        <li><b>見るところ</b>：カビ・結露、暖房、水回り、騒音、一緒に住む人、駅までの道（夜も）</li>
-        <li><b>聞くこと</b>：家賃に何が含まれるか（光熱費・ネット・Council Tax）、デポジット（敷金）の金額、いつから入れるか、出るときは何か月前に言うか</li>
-      </ul>
-    </div></div>
-
-    <div class="card step"><span class="n">4</span><div>
-      <h3>契約する</h3>
-      <ul>
-        <li>契約書を読んで、<b>全員がサインしてから</b>お金を払う。イングランドでは2026年5月から、サイン前に家賃を払う必要はなく、入居前の前払いは最大1か月分までになった</li>
-        <li>広告の家賃より高い金額を出させる「競り」も禁止されている</li>
-        <li>今の賃貸契約は期限がない形が基本で、自分から出るときは2か月前に伝える</li>
-        <li>デポジット（敷金）は家賃の最大5週間分。大家さんは国の保護制度に預ける決まりがある</li>
-        <li>大家さんはビザ（住む権利）を確認する決まりなので、UKVIアカウントで「Right to Rent」用のシェアコードを出して渡す</li>
-        <li>入居した日に部屋の写真を撮っておく（出るときのトラブル防止）</li>
-      </ul>
-      <p class="d">大家さんと同じ家に住む「Lodger」の場合は、上のルールの一部が当てはまらないので、条件をよく確認してください。</p>
-    </div></div>
-
-    <div class="card step"><span class="n">5</span><div>
-      <h3>詐欺に注意</h3>
-      <ul>
-        <li>内見の前に「先にお金を振り込んで」は詐欺のサイン</li>
-        <li>「大家は海外にいるので、お金を払えば鍵を送る」もよくある手口</li>
-        <li>相場よりずっと安い部屋は疑う</li>
-        <li>現金手渡しは避けて、記録が残る方法で払い、領収書をもらう</li>
-      </ul>
-    </div></div>
-
-    <div class="card step"><span class="n">6</span><div>
-      <h3>引っ越したら</h3>
-      <ul>
-        <li>銀行・GP（かかりつけ医）・職場に新しい住所を伝える</li>
-        <li>Council Tax（住民税のようなもの）を自分で払うのか、家賃に込みなのか確認</li>
-        <li>このアプリの「緊急連絡先」のメモも新しい住所に直す</li>
-      </ul>
-    </div></div>
   </div>
 </section>
 
@@ -654,6 +500,7 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
     <div class="card step"><span class="n">3</span><div>
       <h3>仕事を探す</h3>
       <ul>
+        <li><a class="sitelink" href="#jobs">ブライトンの求人を探す ›</a></li>
         <li><b>Indeed・Reed・Totaljobs・LinkedIn</b>：求人サイト</li>
         <li><b>MixB・日系の人材紹介会社</b>：日本語を使う仕事、日系企業の仕事</li>
         <li>カフェ・レストラン・お店は、CVを持ってお店に直接行き「Are you hiring?」と渡す方法もよくある</li>
@@ -690,6 +537,64 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
         <li>ワーホリ（YMS）ビザは、プロのスポーツ選手以外ならほとんどの仕事ができる</li>
       </ul>
     </div></div>
+  </div>
+</section>
+
+<!-- ===== ブライトンの求人 ===== -->
+<section class="view" id="v-jobs" data-view="jobs" hidden>
+  <header class="tk">
+    <span class="shine"></span>
+    <div class="body">
+      <div class="top"><span>BRIGHTON JOBS</span><span>BN</span></div>
+      <span class="s">Find it, try it, get it</span>
+      <h2>ブライトンの求人</h2>
+      <div class="orn" aria-hidden="true">✦</div>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="jpanel">
+      <div class="jhead ja"><h3>求人を見る</h3><span>日本語</span></div>
+      <div class="jrows">
+        <a class="jrow" href="https://www-brightonparttimer-co-uk.translate.goog/jobs/hospitality/?_x_tr_sl=en&amp;_x_tr_tl=ja&amp;_x_tr_hl=ja" target="_blank" rel="noopener"><b>飲食店・ホテル</b><small>応募にサイトの登録はいらない</small><span class="go" aria-hidden="true">›</span></a>
+        <a class="jrow" href="https://www-caterer-com.translate.goog/jobs/kitchen-porter/in-brighton?_x_tr_sl=en&amp;_x_tr_tl=ja&amp;_x_tr_hl=ja" target="_blank" rel="noopener"><b>皿洗い・キッチン</b><small>遠い町も混ざるので場所を確認</small><span class="go" aria-hidden="true">›</span></a>
+        <a class="jrow" href="https://www-brightonparttimer-co-uk.translate.goog/jobs/retail/?_x_tr_sl=en&amp;_x_tr_tl=ja&amp;_x_tr_hl=ja" target="_blank" rel="noopener"><b>お店（販売）</b><small>応募にサイトの登録はいらない</small><span class="go" aria-hidden="true">›</span></a>
+      </div>
+    </div>
+
+    <div class="jpanel">
+      <div class="jhead en"><h3>もっと探す</h3><span>英語・Indeed</span></div>
+      <div class="jrows">
+        <a class="jrow" href="https://uk.indeed.com/jobs?q=kitchen+porter&amp;l=Brighton&amp;radius=5&amp;sort=date" target="_blank" rel="noopener"><b>皿洗い・キッチン</b><small>英語 ★☆☆</small><span class="go" aria-hidden="true">›</span></a>
+        <a class="jrow" href="https://uk.indeed.com/jobs?q=housekeeping&amp;l=Brighton&amp;radius=5&amp;sort=date" target="_blank" rel="noopener"><b>ホテルなどの清掃</b><small>英語 ★☆☆</small><span class="go" aria-hidden="true">›</span></a>
+        <a class="jrow" href="https://uk.indeed.com/jobs?q=supermarket&amp;l=Brighton&amp;radius=5&amp;sort=date" target="_blank" rel="noopener"><b>スーパー</b><small>英語 ★★☆</small><span class="go" aria-hidden="true">›</span></a>
+        <a class="jrow" href="https://uk.indeed.com/jobs?q=barista&amp;l=Brighton&amp;radius=5&amp;sort=date" target="_blank" rel="noopener"><b>カフェ</b><small>英語 ★★★</small><span class="go" aria-hidden="true">›</span></a>
+      </div>
+    </div>
+
+    <div class="jpanel">
+      <div class="jhead map"><h3>日本食のお店を探す</h3><span>地図</span></div>
+      <div class="jrows">
+        <a class="jrow" href="https://www.google.com/maps/search/?api=1&amp;query=Japanese+restaurant+near+me&amp;hl=ja" target="_blank" rel="noopener"><b>今いる場所の近く</b><small>位置情報は「許可」に</small><span class="go" aria-hidden="true">›</span></a>
+        <a class="jrow" href="https://www.google.com/maps/search/?api=1&amp;query=Japanese+restaurant+Brighton&amp;hl=ja" target="_blank" rel="noopener"><b>街の中心</b><small>お店が一番多い</small><span class="go" aria-hidden="true">›</span></a>
+      </div>
+    </div>
+
+    <div class="jpanel jmore">
+      <details><summary>日本語ページの読み方</summary><ul><li>仕事の名前か「もっと読む」を押すと、くわしく読めます</li><li>「このフォームは…」と出たら、OKで閉じます</li><li>開けないときは、少し待ってからもう一度</li><li>自動の翻訳なので、変な日本語もあります</li></ul></details>
+      <details><summary>Indeedを日本語にするには</summary><ul><li>Safariのアドレスバーのメニューから「日本語に翻訳」を選びます</li><li>ちがう仕事も混ざるので、仕事の名前と場所を見てから応募しましょう</li></ul></details>
+      <details><summary>応募に会員登録はいる？</summary><ul><li><b>飲食店・ホテル／お店</b>：サイトの登録はいりません。大きな会社だと、その会社の登録がいることも</li><li><b>皿洗い・キッチン（日本語）</b>：登録を求められることがあります</li><li><b>Indeed</b>：登録しておくと、応募と返事をまとめて見られます</li></ul></details>
+      <details><summary>地図のお店で働くには</summary><ul><li>地図は求人ではありません。履歴書を持って行って、募集しているか聞いてみましょう</li></ul></details>
+    </div>
+
+    <div class="notice">
+      <h3>こんな求人は断る</h3>
+      <ul>
+        <li>「スマホだけで在宅」「1日10分で稼げる」</li>
+        <li>先にお金を払わせる、口座を貸してと言う</li>
+        <li>時給や給料日を、文字で送ってくれない</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1064,7 +969,7 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
 
 <script>
 (function(){
-  var VIEWS=['home','before','arrival','after','home-hunt','job','help','contacts','homesick','phrases','tips','tools','wish'];
+  var VIEWS=['home','before','after','job','jobs','help','contacts','homesick','phrases','tips','tools','wish'];
   var KEY='uk-whv-checklist-v1', MKEY='uk-whv-memo-v1';
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
