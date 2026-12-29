@@ -263,6 +263,25 @@ body.on-home .back{display:none}
 .jrow .go{grid-column:2;grid-row:1/span 2;font-size:24px;line-height:1;color:var(--tk-1)}
 .jrow:active{background:var(--group-head)}
 .jrow:focus-visible,.jmore summary:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.jhow{border-bottom:1px solid var(--line)}
+.jhow summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:12px;padding:8px 14px;border-radius:99px;background:var(--tk-1);color:var(--gold-light);font-size:15px;font-weight:700;line-height:1.4;cursor:pointer;list-style:none}
+.jhow summary::-webkit-details-marker{display:none}
+.jhow summary::after{content:"";flex:none;width:7px;height:7px;margin-top:-4px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.jhow[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.jhow summary:active{filter:brightness(.9)}
+.jhow summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.jtip{position:relative;margin:0 12px 14px;padding:24px 22px 22px;border-radius:12px;background:#f8efdc;color:var(--ink)}
+.jtip::before{content:"";position:absolute;inset:7px;border:1px solid #b98f4a;border-radius:9px;pointer-events:none}
+.jtip h3{margin:0 0 18px;text-align:center;font:800 18px/1.5 var(--f-serif);color:var(--tk-1)}
+.jtip h3 span{display:block;font:italic 500 15px/1.4 var(--f-classic);color:#8a6424}
+.jtip ol{margin:0;padding:0;list-style:none;counter-reset:tip}
+.jtip li{counter-increment:tip;position:relative;display:grid;padding:0 0 18px 40px}
+.jtip li:last-child{padding-bottom:0}
+.jtip li::before{content:counter(tip);position:absolute;z-index:1;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--tk-1);color:var(--gold-light);font:600 16px/26px var(--f-classic);font-variant-numeric:lining-nums;text-align:center}
+.jtip li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:27px;bottom:-1px;width:1px;background:#b98f4a}
+.jtip li b{font-size:16px;line-height:1.75}
+.jtip li small{font-size:13px;line-height:1.6;color:#5d5446}
+.jtip i{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 2px;border-radius:50%;background:#fff;color:var(--tk-1);vertical-align:middle}
 .jmore details+details{border-top:1px solid var(--line)}
 .jmore summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 18px;font-size:15px;font-weight:700;cursor:pointer;list-style:none}
 .jmore summary::-webkit-details-marker{display:none}
@@ -563,6 +582,18 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
 
     <div class="jpanel">
       <div class="jhead en"><h3>もっと探す</h3><span>英語</span></div>
+      <details class="jhow">
+        <summary>日本語にページを翻訳してみるには</summary>
+    <div class="jtip">
+      <h3><span>How to read</span>英語ページを日本語にする</h3>
+      <ol>
+          <li><b>右下の <i role="img" aria-label="コンパス"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M16.5 7.5l-2.7 6.3-6.3 2.7 2.7-6.3z"/></svg></i> を押す</b><small>Safariで開きます</small></li>
+          <li><b>Cookieの画面が出たら</b><small>「Just Necessary」か「Reject All」を押す</small></li>
+          <li><b>画面の下の <i role="img" aria-label="三本線"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></i> を押す</b><small>アドレスの左にある三本線</small></li>
+          <li><b>「日本語に翻訳」を押す</b><small>メニューの一番上にあります。「翻訳を有効にする」と出たら、それも押す</small></li>
+        </ol>
+    </div>
+      </details>
       <div class="jrows">
         <a class="jrow" href="https://www.caterer.com/jobs/kitchen-porter/in-brighton" target="_blank" rel="noopener"><b>皿洗い・キッチン（Caterer）</b><small>英語 ★☆☆　遠い町も混ざる</small><span class="go" aria-hidden="true">›</span></a>
         <a class="jrow" href="https://uk.indeed.com/jobs?q=kitchen+porter&amp;l=Brighton&amp;radius=5&amp;sort=date" target="_blank" rel="noopener"><b>皿洗い・キッチン（Indeed）</b><small>英語 ★☆☆</small><span class="go" aria-hidden="true">›</span></a>
@@ -582,7 +613,8 @@ body.intro .foot{animation:fadeUp .7s ease-out 1.9s both}
 
     <div class="jpanel jmore">
       <details><summary>日本語ページの読み方</summary><ul><li>仕事の名前か「もっと読む」を押すと、くわしく読めます</li><li>「このフォームは…」と出たら、OKで閉じます</li><li>開けないときは、少し待ってからもう一度</li><li>自動の翻訳なので、変な日本語もあります</li></ul></details>
-      <details><summary>英語のページを日本語にするには</summary><ul><li>開いたページの右上のメニュー（≡）から「日本語に翻訳」を選びます</li><li>「翻訳を有効にする」と出たら、それを押します</li><li>見つからないときは、右下のコンパスのマークでSafariを開いてから、もう一度メニューを見ます</li><li>ちがう仕事も混ざるので、仕事の名前と場所を見てから応募しましょう</li></ul></details>
+      <details><summary>Cookie（クッキー）って何？</summary><ul><li>サイトが、見た人の記録をスマホに残すしくみです。イギリスのサイトでは、最初に「使っていい？」と聞かれます</li><li>「Just Necessary」（必要なものだけ）か「Reject All」（すべて断る）で大丈夫です。求人はそのまま見られます</li><li>「Accept All」は、広告用の記録まで全部OKという意味です</li></ul></details>
+      <details><summary>「日本語に翻訳」が見つからないとき</summary><ul><li>Safariで開いているか確かめます。アプリの中で開いたままだと、右下にコンパスのマークがあります</li><li>ページが全部出てから、もう一度押してみます</li></ul></details>
       <details><summary>応募に会員登録はいる？</summary><ul><li><b>日本語の求人</b>：サイトの登録はいりません。大きな会社だと、その会社の登録がいることも</li><li><b>Caterer</b>：登録を求められることがあります</li><li><b>Indeed</b>：登録しておくと、応募と返事をまとめて見られます</li></ul></details>
       <details><summary>地図のお店で働くには</summary><ul><li>地図は求人ではありません。履歴書を持って行って、募集しているか聞いてみましょう</li></ul></details>
     </div>
